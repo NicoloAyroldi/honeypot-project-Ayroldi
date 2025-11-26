@@ -8,6 +8,10 @@ runtime/
 *.db
 .env
 cowrie.cfg
+
+# Python
 __pycache__/
 *.pyc
+
+# OS
 .DS_Store
