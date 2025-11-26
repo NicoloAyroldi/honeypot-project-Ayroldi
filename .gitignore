@@ -1,0 +1,13 @@
+data/
+runtime/
+*.log
+*.pcap
+*.json
+*.ndjson
+*.sqlite
+*.db
+.env
+cowrie.cfg
+__pycache__/
+*.pyc
+.DS_Store

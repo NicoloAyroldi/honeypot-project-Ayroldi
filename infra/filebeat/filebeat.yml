@@ -1,0 +1,16 @@
+filebeat.inputs:
+  - type: log
+    enabled: true
+    paths:
+      - /cowrie/var/log/cowrie/cowrie.json
+    json.keys_under_root: true
+    json.add_error_key: true
+    json.expand_keys: true
+    fields_under_root: true
+    fields:
+      service: cowrie
+
+output.logstash:
+  hosts: ["logstash:5044"]
+
+logging.level: info

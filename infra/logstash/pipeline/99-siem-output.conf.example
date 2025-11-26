@@ -1,0 +1,18 @@
+# Devo abilitarlo solo quando voglio inviare eventi anche verso il SIEM via syslog:
+# cp 99-siem-output.conf.example 99-siem-output.conf 
+# quindi tolgo il .example
+# Dove spedire gli eventi (destinazione-> se non voglio usare dati variabili, ma settare dati statici)
+
+# host del SIEM (IP o hostname)
+# porta
+# protocollo (udp/tcp)
+# Poi metto SIEM_HOST / SIEM_PORT / SIEM_PROTO in .env oppure riavvio Logstash: docker compose restart logstash
+
+output {
+  syslog {
+    host => "${SIEM_HOST}"
+    port => "${SIEM_PORT}"
+    protocol => "${SIEM_PROTO}"
+    rfc => "rfc5424"
+  }
+}
